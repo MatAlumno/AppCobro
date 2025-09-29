@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Carrito{% endblock %}
+{% block content %}
+<h2>Carrito de {{ user.nombre }}</h2>
+{% if carrito %}
+<ul>
+{% for item in carrito %}
+    <li>{{ item.nombre }} x{{ item.cantidad }} - ${{ "%.2f"|format(item.precio*item.cantidad) }}</li>
+{% endfor %}
+</ul>
+<p>Total: ${{ "%.2f"|format(total) }}</p>
+<a href="{{ url_for('pagar') }}"><button>Pagar</button></a>
+{% else %}
+<p>El carrito está vacío.</p>
+{% endif %}
+<a href="{{ url_for('catalogo') }}"><button>Volver al catálogo</button></a>
+{% endblock %}

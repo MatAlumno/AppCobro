@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Pago{% endblock %}
+{% block content %}
+<h2>Pagar</h2>
+{% if carrito %}
+<ul>
+{% for item in carrito %}
+    <li>{{ item.nombre }} x{{ item.cantidad }} - ${{ "%.2f"|format(item.precio*item.cantidad) }}</li>
+{% endfor %}
+</ul>
+<p>Total: ${{ "%.2f"|format(total) }}</p>
+
+<form method="POST">
+  <label>Selecciona tarjeta:</label>
+  <select name="tarjeta" required>
+    {% for t in tarjetas %}
+      <option value="{{ t.id }}">{{ t.titular }} - ****{{ t.numero[-4:] }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Pagar</button>
+</form>
+<a href="{{ url_for('nueva_tarjeta') }}">Agregar nueva tarjeta</a>
+{% else %}
+<p>El carrito está vacío.</p>
+{% endif %}
+<a href="{{ url_for('carrito') }}"><button>Volver al carrito</button></a>
+{% endblock %}

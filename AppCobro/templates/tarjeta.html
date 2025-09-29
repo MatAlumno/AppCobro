@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Nueva Tarjeta{% endblock %}
+{% block content %}
+<h2>Agregar Tarjeta</h2>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  {{ form.numero.label }} {{ form.numero() }}<br>
+  {{ form.titular.label }} {{ form.titular() }}<br>
+  {{ form.vencimiento.label }} {{ form.vencimiento() }}<br>
+  {{ form.cvv.label }} {{ form.cvv() }}<br>
+  {{ form.submit() }}
+</form>
+<a href="{{ url_for('pagar') }}">Volver al pago</a>
+{% endblock %}

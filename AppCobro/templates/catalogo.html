@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Catálogo{% endblock %}
+{% block content %}
+<h2>Catálogo</h2>
+<ul>
+{% for p in productos %}
+    <li>
+        <b>{{ p.nombre }}</b> - ${{ "%.2f"|format(p.precio) }}<br>
+        {{ p.descripcion }}<br>
+        Stock: {{ p.stock }}<br>
+        {% if p.imagen %}
+          <img src="/static/{{ p.imagen }}">
+        {% endif %}<br>
+        <a href="{{ url_for('agregar', producto_id=p.id) }}">Agregar al carrito</a>
+    </li>
+{% endfor %}
+</ul>
+<a href="{{ url_for('carrito') }}"><button>Ver carrito</button></a>
+{% endblock %}
